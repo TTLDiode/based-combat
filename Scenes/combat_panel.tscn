@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dopalqep66is3"]
+
+[ext_resource type="Script" uid="uid://fppos1f6ksr5" path="res://Scripts/combat_panel.gd" id="1_m0dta"]
+
+[node name="CombatPanel" type="CanvasLayer" unique_id=253764103]
+script = ExtResource("1_m0dta")
+
+[node name="PanelContainer" type="VBoxContainer" parent="." unique_id=1434076115]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RowTop" type="HBoxContainer" parent="PanelContainer" unique_id=964732762]
+layout_mode = 2
+
+[node name="PrincessBlock" type="VBoxContainer" parent="PanelContainer/RowTop" unique_id=2036417301]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer/RowTop/PrincessBlock" unique_id=375841212]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/RowTop/PrincessBlock" unique_id=1363743641]
+layout_mode = 2
+
+[node name="StanceBlock" type="VBoxContainer" parent="PanelContainer/RowTop" unique_id=808256097]
+layout_mode = 2
+
+[node name="StanceQueue" type="HBoxContainer" parent="PanelContainer/RowTop/StanceBlock" unique_id=1679221299]
+layout_mode = 2
+
+[node name="AuthorityBtn" type="MenuButton" parent="PanelContainer/RowTop/StanceBlock" unique_id=1787386748]
+layout_mode = 2
+
+[node name="CycleTimer" type="HBoxContainer" parent="PanelContainer/RowTop/StanceBlock" unique_id=752682698]
+layout_mode = 2
+
+[node name="ActionsBlock" type="VBoxContainer" parent="PanelContainer/RowTop" unique_id=970859980]
+layout_mode = 2
+
+[node name="ActionBasic" type="Button" parent="PanelContainer/RowTop/ActionsBlock" unique_id=754388327]
+layout_mode = 2
+
+[node name="ActionAbility1" type="Button" parent="PanelContainer/RowTop/ActionsBlock" unique_id=421187004]
+layout_mode = 2
+
+[node name="ActionAbility2" type="Button" parent="PanelContainer/RowTop/ActionsBlock" unique_id=1657259066]
+layout_mode = 2
+
+[node name="RowBottom" type="HBoxContainer" parent="PanelContainer" unique_id=274235727]
+layout_mode = 2
+
+[node name="EnemiesBlock" type="HBoxContainer" parent="PanelContainer/RowBottom" unique_id=678691699]
+layout_mode = 2
+
+[node name="AbilitiesBlock" type="VBoxContainer" parent="PanelContainer/RowBottom" unique_id=26274697]
+layout_mode = 2
+
+[node name="TooltipBar" type="Label" parent="PanelContainer/RowBottom" unique_id=928849692]
+layout_mode = 2
