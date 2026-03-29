@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://qsi0cdqbhkgg"]
+
+[ext_resource type="Script" uid="uid://c7jsdms0ctonu" path="res://Scripts/enemy_controller.gd" id="1_1f0kj"]
+
+[node name="Enemy" type="Node2D" unique_id=324298421]
+script = ExtResource("1_1f0kj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=939646724]
+
+[node name="IntentIconSprite" type="Sprite2D" parent="." unique_id=1955296882]

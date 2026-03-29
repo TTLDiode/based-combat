@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dov7s0tsu8mom"]
+
+[ext_resource type="Script" uid="uid://ccnbj50pxyieg" path="res://Scripts/tutorial_1.gd" id="1_sk1uf"]
+[ext_resource type="PackedScene" uid="uid://ca3urjq758uxi" path="res://Scenes/princess.tscn" id="1_x5my0"]
+[ext_resource type="PackedScene" uid="uid://qsi0cdqbhkgg" path="res://Scenes/enemy.tscn" id="3_fr34y"]
+
+[node name="Tutorial1" type="Node2D" unique_id=410379180]
+script = ExtResource("1_sk1uf")
+
+[node name="Princess" parent="." unique_id=673526267 instance=ExtResource("1_x5my0")]
+position = Vector2(235, 301)
+
+[node name="Enemy" parent="." unique_id=324298421 instance=ExtResource("3_fr34y")]
+position = Vector2(898, 300)
