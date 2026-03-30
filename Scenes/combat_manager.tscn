@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://w3plkr83s021"]
+
+[ext_resource type="Script" uid="uid://dm4o5mwbkg1yw" path="res://Scripts/combat_manager.gd" id="1_cms01"]
+[ext_resource type="PackedScene" uid="uid://dopalqep66is3" path="res://Scenes/combat_panel.tscn" id="2_cpan1"]
+[ext_resource type="PackedScene" uid="uid://ca3urjq758uxi" path="res://Scenes/princess.tscn" id="3_prins"]
+
+[node name="CombatManager" type="Node2D" unique_id=455996274]
+script = ExtResource("1_cms01")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=455996276]
+layer = -1
+
+[node name="BgRect" type="ColorRect" parent="Background" unique_id=455996277]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.04, 0.07, 1)
+
+[node name="GroundLine" type="ColorRect" parent="Background" unique_id=455996278]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 368.0
+offset_bottom = 372.0
+color = Color(0.12, 0.09, 0.16, 1)
+
+[node name="Princess" parent="." unique_id=1928896268 instance=ExtResource("3_prins")]
+position = Vector2(258, 188)
+scale = Vector2(2, 2)
+
+[node name="CombatPanel" parent="." unique_id=1576194067 instance=ExtResource("2_cpan1")]
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=455996275]
+position = Vector2(878, 220)

@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_gpotl")
+enemy_name = "Knight"
+max_hp = 80.0
+kill_epitaph = "He never reached the dragon."
 metadata/_custom_type_script = "uid://carhy71x5e1ai"

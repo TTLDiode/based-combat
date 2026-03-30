@@ -49,6 +49,7 @@ script = ExtResource("1_81b8d")
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=389975709]
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2122215324]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_4t77g")
 hframes = 4
 vframes = 4
@@ -57,5 +58,6 @@ vframes = 4
 libraries/ = SubResource("AnimationLibrary_0q7l6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2141077103]
+visible = false
 position = Vector2(-32.5, 35.5)
 shape = SubResource("RectangleShape2D_4t77g")

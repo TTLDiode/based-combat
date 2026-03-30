@@ -1,7 +1,7 @@
 class_name IntentSet
 extends Resource
 
-@export var entries: Array[IntentEntry] = []
+@export var entries: Array = []
 
 func roll(current_morale: float, max_morale: float) -> EnemyAction:
 	var morale_pct = current_morale / max_morale
@@ -12,4 +12,6 @@ func roll(current_morale: float, max_morale: float) -> EnemyAction:
 		roll -= entry.base_weight
 		if roll <= 0.0:
 			return entry.action
+	if valid.is_empty():
+		return null
 	return valid[-1].action

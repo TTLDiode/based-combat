@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="IntentSet" format=3 uid="uid://1v58sq88kele"]
+
+[ext_resource type="Script" uid="uid://dkaw8uj3w5ll" path="res://Resources/intent_set.gd" id="1_iset"]
+[ext_resource type="Script" uid="uid://c3ytxbt1nc637" path="res://Resources/intent_entry.gd" id="2_entry_scr"]
+[ext_resource type="Script" uid="uid://dlo6x5uvmqe56" path="res://Resources/enemy_action.gd" id="3_action_scr"]
+
+[sub_resource type="Resource" id="action_1"]
+script = ExtResource("3_action_scr")
+action_name = "Slash"
+damage_value = 15.0
+damage_preview_text = "Preparing an attack..."
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry_scr")
+action = SubResource("action_1")
+
+[resource]
+script = ExtResource("1_iset")
+entries = [SubResource("entry_1")]
