@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://blseppbxl71wn"]
+
+[ext_resource type="Script" uid="uid://d1uqncbfear06" path="res://Scripts/Zone1/zone1_node.gd" id="1_aqiq5"]
+[ext_resource type="Texture2D" uid="uid://cprvjhfjx2sw4" path="res://Assets/zone1bg.png" id="2_q13pu"]
+[ext_resource type="PackedScene" uid="uid://ca3urjq758uxi" path="res://Scenes/princess.tscn" id="3_mcivb"]
+[ext_resource type="PackedScene" uid="uid://ey6ap0syqr4x" path="res://Scenes/battle_menu.tscn" id="4_p4pc8"]
+[ext_resource type="PackedScene" path="res://Scenes/EnemyGroup.tscn" id="8_h6lhf"]
+[ext_resource type="PackedScene" uid="uid://bn1j54i0mxrfa" path="res://Scenes/Enemies/GateWarden.tscn" id="9_uwr3d"]
+[ext_resource type="AudioStream" uid="uid://hq6ypla1ls1e" path="res://Assets/sounds/Incessant_hunt.mp3" id="10_mcivb"]
+
+[node name="12" type="Node2D" unique_id=2132425786]
+script = ExtResource("1_aqiq5")
+node_id = "1-2"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=548778362]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_q13pu")
+metadata/_edit_lock_ = true
+
+[node name="Princess" parent="." unique_id=673526267 instance=ExtResource("3_mcivb")]
+position = Vector2(447, 581)
+
+[node name="BattleMenu" parent="." unique_id=165864300 instance=ExtResource("4_p4pc8")]
+offset = Vector2(0, 30)
+transform = Transform2D(1, 0, 0, 1, 0, 30)
+
+[node name="EnemyGroup" parent="." unique_id=464516899 instance=ExtResource("8_h6lhf")]
+
+[node name="GateWarden" parent="EnemyGroup" unique_id=1730470829 instance=ExtResource("9_uwr3d")]
+position = Vector2(1460, 595)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=109350510]
+stream = ExtResource("10_mcivb")
+autoplay = true

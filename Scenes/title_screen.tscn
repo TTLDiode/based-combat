@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://btitlescr001"]
+
+[ext_resource type="Script" uid="uid://c3miq1eg82uix" path="res://Scripts/title_screen.gd" id="1_ts"]
+[ext_resource type="AudioStream" uid="uid://dg7t7pfpvwtyl" path="res://Assets/sounds/titlesong.mp3" id="2_4gxqj"]
+[ext_resource type="FontFile" uid="uid://5pg31ceo0800" path="res://Assets/Fonts/super-cursed-font/SuperCursed-E40Vz.ttf" id="2_55kwv"]
+[ext_resource type="AudioStream" uid="uid://de4rceibny2fx" path="res://Assets/sounds/fireplace.mp3" id="3_4gxqj"]
+[ext_resource type="Texture2D" uid="uid://tolvv2upk8hk" path="res://Assets/titlecard.png" id="4_twnyg"]
+
+[sub_resource type="Animation" id="Animation_twnyg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_55kwv"]
+resource_name = "default"
+length = 0.91
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.21373524, 0.3210549, 0.43, 0.56, 0.68, 0.79, 0.89999294),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_12m1t"]
+_data = {
+&"RESET": SubResource("Animation_twnyg"),
+&"default": SubResource("Animation_55kwv")
+}
+
+[node name="TitleScreen" type="Node2D" unique_id=609082435]
+script = ExtResource("1_ts")
+
+[node name="BgColor" type="TextureRect" parent="." unique_id=1957232400]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=201052376]
+
+[node name="Center" type="CenterContainer" parent="UI" unique_id=1842277295]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/Center" unique_id=1308457833]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/Center/VBox" unique_id=1375804976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.7, 0.2, 1)
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="UI/Center/VBox" unique_id=409569684]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.38, 0.32, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/Center/VBox" unique_id=1617947856]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="NewGameBtn" type="Button" parent="UI/Center/VBox" unique_id=233089353]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_55kwv")
+theme_override_font_sizes/font_size = 52
+text = "New Game"
+
+[node name="ExitBtn" type="Button" parent="UI/Center/VBox" unique_id=1965764739]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_55kwv")
+theme_override_font_sizes/font_size = 52
+text = "Exit"
+
+[node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=1734139983]
+stream = ExtResource("2_4gxqj")
+autoplay = true
+
+[node name="FireplaceFX" type="AudioStreamPlayer2D" parent="." unique_id=1026089377]
+stream = ExtResource("3_4gxqj")
+volume_db = -12.636
+autoplay = true
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1397562913]
+position = Vector2(960, 540)
+texture = ExtResource("4_twnyg")
+hframes = 8
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BG" unique_id=369695026]
+libraries/ = SubResource("AnimationLibrary_12m1t")

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b0one1tscn01"]
+
+[ext_resource type="Script" uid="uid://dfglk8biyl5dv" path="res://Scripts/zone_1.gd" id="1_z1"]
+[ext_resource type="FontFile" uid="uid://5pg31ceo0800" path="res://Assets/Fonts/super-cursed-font/SuperCursed-E40Vz.ttf" id="2_sugye"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hphhf"]
+font = ExtResource("2_sugye")
+font_size = 60
+
+[node name="Zone1" type="Node2D" unique_id=1716669419]
+script = ExtResource("1_z1")
+
+[node name="BgColor" type="ColorRect" parent="." unique_id=433030291]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.04, 0.03, 0.05, 1)
+metadata/_edit_lock_ = true
+
+[node name="1-1" type="Button" parent="." unique_id=1175383663]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 500.0
+offset_top = 540.0
+offset_right = 508.0
+offset_bottom = 548.0
+
+[node name="1-2" type="Button" parent="." unique_id=865469257]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 700.0
+offset_top = 540.0
+offset_right = 708.0
+offset_bottom = 548.0
+
+[node name="1-3" type="Button" parent="." unique_id=1361199043]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 900.0
+offset_top = 540.0
+offset_right = 908.0
+offset_bottom = 548.0
+pivot_offset = Vector2(0, 540)
+
+[node name="1-4" type="Button" parent="." unique_id=1187426483]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 1100.0
+offset_top = 540.0
+offset_right = 1108.0
+offset_bottom = 548.0
+
+[node name="1-5" type="Button" parent="." unique_id=310800268]
+offset_left = 1300.0
+offset_top = 540.0
+offset_right = 1364.0
+offset_bottom = 604.0
+
+[node name="Label" type="Label" parent="." unique_id=982319902]
+offset_left = 43.0
+offset_top = 22.0
+offset_right = 160.0
+offset_bottom = 103.0
+text = "ZONE 1
+"
+label_settings = SubResource("LabelSettings_hphhf")

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ey6ap0syqr4x"]
+
+[ext_resource type="PackedScene" uid="uid://b80ma2ey26kg5" path="res://Scenes/player_panel.tscn" id="1_73636"]
+[ext_resource type="PackedScene" uid="uid://cy0bu1vdh0fes" path="res://Scenes/stance_panel.tscn" id="2_5lnxc"]
+[ext_resource type="PackedScene" uid="uid://civjtquf4wtsn" path="res://Scenes/action_panel.tscn" id="3_7hw4e"]
+[ext_resource type="Script" path="res://Scripts/battle_menu.gd" id="4_bm_gd"]
+
+[node name="BattleMenu" type="CanvasLayer" unique_id=165864300]
+script = ExtResource("4_bm_gd")
+
+[node name="Control" type="Control" parent="." unique_id=1460766336]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -480.0
+offset_bottom = -241.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1067523367]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -804.0
+offset_right = 804.0
+offset_bottom = 431.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1792347776]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=465358422]
+layout_mode = 2
+
+[node name="PlayerPanel" parent="Control/MarginContainer/VBoxContainer/TopRow" unique_id=475092667 instance=ExtResource("1_73636")]
+layout_mode = 2
+
+[node name="StancePanel" parent="Control/MarginContainer/VBoxContainer/TopRow" unique_id=759954552 instance=ExtResource("2_5lnxc")]
+layout_mode = 2
+
+[node name="ActionPanel" parent="Control/MarginContainer/VBoxContainer/TopRow" unique_id=39001574 instance=ExtResource("3_7hw4e")]
+layout_mode = 2
+
+[node name="DialogueBar" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=204817639]
+layout_mode = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="Tooltip bar" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=365902384]
+layout_mode = 2

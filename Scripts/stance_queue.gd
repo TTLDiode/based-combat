@@ -1,37 +1,29 @@
 class_name StanceQueue
 extends HBoxContainer
 
-const QUEUE_ORDER = ["sovereign", "ambassador", "executioner"]
+# Pure display widget. Stance state lives in PlayerState.stances (StanceState);
+# BattleMenu calls display() whenever the model changes.
 
-var _queue: Array[String] = ["sovereign", "ambassador", "executioner"]
+# ── Assets (drag textures here in the Inspector) ────
+@export var sovereign_icon:   Texture2D  ## 32×32 px — crown / shield icon
+@export var ambassador_icon:  Texture2D  ## 32×32 px — dove / scroll icon
+@export var executioner_icon: Texture2D  ## 32×32 px — axe / skull icon
 
 @onready var pill_primary   = $PillPrimary
 @onready var pill_secondary = $PillSecondary
 @onready var pill_queued    = $PillQueued
 
 func _ready() -> void:
-	_refresh_pills()
+	pill_queued.visible = false
 
-func cycle() -> void:
-	var front = _queue.pop_front()
-	_queue.append(front)
-	_refresh_pills()
+func display(primary: String, secondary: String) -> void:
+	pill_primary.set_stance(primary, "primary", _get_icon(primary))
+	pill_secondary.set_stance(secondary, "secondary", _get_icon(secondary))
 
-func force_primary(stance: String) -> void:
-	# rotate until desired stance is at front
-	var attempts = 0
-	while _queue[0] != stance and attempts < 3:
-		cycle()
-		attempts += 1
-	_refresh_pills()
-
-func get_primary() -> String:
-	return _queue[0]
-
-func get_secondary() -> String:
-	return _queue[1]
-
-func _refresh_pills() -> void:
-	pill_primary.set_stance(_queue[0],   "primary")
-	pill_secondary.set_stance(_queue[1], "secondary")
-	pill_queued.set_stance(_queue[2],    "queued")
+# ── Internal ────────────────────────────────────────
+func _get_icon(stance: String) -> Texture2D:
+	match stance:
+		"sovereign":   return sovereign_icon
+		"ambassador":  return ambassador_icon
+		"executioner": return executioner_icon
+	return null

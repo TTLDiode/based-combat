@@ -70,17 +70,17 @@ All 3 stances exist in a **fixed rotating queue**:
 [ Sovereign → Ambassador → Executioner → Sovereign → ... ]
 ```
 
-**Cycling is automatic every 2 turns.** The player sees a subtle 2-dot indicator counting down. The queue cannot be manually cycled — only the **Authority** ability can override it.
+**Cycling is automatic every turn.** The queue cannot be manually cycled — only the **Authority** ability can override it.
 
 **Example walkthrough:**
 ```
-Start:    Primary = Sovereign   | Secondary = Ambassador
+Turn 1:  Primary = Sovereign   | Secondary = Ambassador
 Turn 2 → auto-cycle
-          Primary = Ambassador  | Secondary = Executioner
+         Primary = Ambassador  | Secondary = Executioner
+Turn 3 → auto-cycle
+         Primary = Executioner | Secondary = Sovereign
 Turn 4 → auto-cycle
-          Primary = Executioner | Secondary = Sovereign
-Turn 6 → auto-cycle
-          Primary = Sovereign   | Secondary = Ambassador  ← back to start
+         Primary = Sovereign   | Secondary = Ambassador  ← back to start
 ```
 
 > Key tension: you cannot freely choose your stance. You plan around what's coming. Authority exists for when the queue betrays you at the worst moment.
@@ -118,9 +118,10 @@ The Secondary stance modifies what the Primary's basic action does:
 ## 💎 Crest Gauge & Authority
 
 ### Crest Gauge
-- Fills **only from stance cycling** (auto-cycle events)
+- Fills **only from stance cycling** (auto-cycle events, +1 per cycle)
 - 5 segments displayed as discrete pips in the UI
-- Has no passive drain — only spent by Authority
+- **Only ever spent by Authority** — abilities are always free
+- Has no passive drain
 
 ### Authority
 The only way to spend Crest. Named to reflect the princess imposing her will on the system.
@@ -220,8 +221,10 @@ ROUND END
 | Key | Action |
 |---|---|
 | `Z` | Select basic action |
-| `X` | Select equipped ability 1 |
-| `C` | Select equipped ability 2 |
+| `X` | Select ability slot 1 |
+| `C` | Select ability slot 2 |
+| `V` | Select ability slot 3 |
+| `B` | Select ability slot 4 |
 | `Q / W / E` | Target enemy 1 / 2 / 3 |
 | `Enter` | Confirm selected action on target |
 | `A` | Open Authority submenu |
@@ -261,17 +264,18 @@ Example: *"Guard Aldric, 34. Served the crown 11 years."*
 ## 🗡️ Ability System
 
 ### Ability Slots
-- Each stance has **2 active ability slots** equipped at a time
-- Chosen before battle or at save points
-- Player unlocks up to 6 abilities per stance over the game
-- Total of 6 abilities equipped simultaneously (2 per stance)
-- Every unlock is a dilemma — you can never bring everything
+- **4 ability slots** equipped simultaneously across all stances (not per-stance)
+- Slots are filled from the global ability pool before battle or at save points
+- Pool currently has 6 unlocked abilities (2 per stance) — more gated by act progression
+- All 4 slots visible as buttons (X / C / V / B) at all times; off-stance abilities are dimmed or locked
+- Every build decision is a dilemma — you can never bring everything
 
 ### Ability Cost Types
 
+Abilities are always free to use. Crest exists solely to fuel Authority. The only gates on ability use are:
+
 | Cost Type | Description |
 |---|---|
-| **Crest Gauge** | Drains your Authority resource |
 | **HP cost** | Executioner's brutal moves cost her own blood |
 | **Stance lock** | Locks her into that stance for 1 turn |
 | **Cooldown turns** | Strongest abilities usable every 2–3 turns |
@@ -421,7 +425,7 @@ Kill screen: *"Sergeant Maren, 41. Never lost a fight. Never ran from one."*
 
 ### Design Language
 - **Color palette:** Deep blacks, dark browns, gold for royalty, red for damage, purple for broken Morale. Never bright or cheerful.
-- **Typography:** MotionControl font (already in project assets)
+- **Typography:** Digitalt font (`Assets/Fonts/digitalt-font/Digitalt-04no.ttf`) for UI; hand-drawn/display fonts for key art TBD
 - **Transitions:** Slow fades or horizontal wipes
 - **Art split:** Pixel art for sprites and environments, hand-drawn for portraits and key art
 
@@ -450,9 +454,10 @@ TOOLTIP BAR: single line, always visible at bottom
 - Cycle timer: 2 subtle dots, one lights per turn, cycles on turn 2
 
 #### Actions Block
-- 3 buttons: Basic Action (Z), Ability 1 (X), Ability 2 (C)
+- 5 buttons: Basic Action (Z), Ability 1 (X), Ability 2 (C), Ability 3 (V), Ability 4 (B)
 - Basic action label changes based on current Primary stance (Brace / Unsettle / Strike)
-- Disabled buttons shown at 30% opacity with cooldown text
+- Disabled buttons shown at 35% opacity with cooldown text
+- Off-stance abilities dimmed at 70% (adjacent) or locked at 35% (opposite)
 
 #### Enemy Cards (up to 3)
 Each card shows:
@@ -516,6 +521,323 @@ Still frame — princess standing over the fallen. Hand-drawn portrait style. En
 
 ---
 
+## 🔁 Build Priority: Vertical Slice First
+
+The problem is not lack of content — it is the absence of a **concrete, repeatable, playable loop**. Combat is defined. Narrative is defined. Systems are defined. What does not exist yet is a 30–45 minute slice that can be built, tested, and iterated on immediately.
+
+Until that exists, scope questions about Acts II–IV are premature.
+
+---
+
+### The Core Loop (The Entire Game, Reduced)
+
+```
+Enter area → Narrative beat → Combat → Kill screen → Reflection → Next area
+```
+
+Every step in concrete terms:
+
+| Step | What it is | What it is NOT |
+|---|---|---|
+| **Enter area** | Static screen, background image, 1–3 selectable nodes | Side-scrolling, open world, spatial movement |
+| **Narrative beat** | 1–3 dialogue lines, no branching, no player choice | Cutscene, voiced dialogue, decision tree |
+| **Combat** | Already built | — |
+| **Kill screen** | Already built | — |
+| **Reflection** | Short pause, one journal line, optional stat/ability gain | Menu, inventory, level-up screen |
+| **Next area** | Repeat | — |
+
+The Reflection step is what separates fights into meaningful units. Without it, combat and kill screen blur together.
+
+---
+
+### Structure: Node-Based, Not Side-Scrolling
+
+The game's systems — authored narrative, heavy combat, UI-first design — align strongly with **node-based progression**, not spatial exploration. Forcing side-scrolling or open navigation will fight every system already built.
+
+**What you are actually building:**
+> A structured sequence of encounters with narrative weight.
+
+Node map example:
+
+```
+[Start]
+   ↓
+[Fight: 1 enemy] — [Fight: 2 enemies]
+	   ↓                   ↓
+ [Narrative only]    [Elite fight]
+	   ↓                   ↓
+			[Boss]
+			  ↓
+		  [End screen]
+```
+
+Each node is one of:
+- A fight
+- A narrative beat
+- Both
+
+No walking. No physics. No level design required.
+
+---
+
+### The Vertical Slice (Build This Now)
+
+**Target:** 30–45 minutes of gameplay. 5 nodes. Intro to end screen.
+
+| Node | Type | Purpose |
+|---|---|---|
+| Intro | Narrative | 3–5 dialogue lines. Establish tone. Transition to first node. |
+| Node 1 | Combat — 1 enemy | Basic flow. Stance + basic action only. |
+| Node 2 | Combat — 2 enemies | Introduce Morale break clearly. Scripted, slowed. |
+| Node 3 | Narrative only | No combat. Player breathes. |
+| Node 4 | Combat — 2 enemies (harder) | Dual-stance modifier matters here. |
+| Boss | Combat — 1 boss, 2+ mechanics | Morale pressure + stance cycling both required. |
+| End screen | Narrative | One line. Return to menu. |
+
+**Do not expand scope until this is playable.**
+
+---
+
+### Minimal Systems Required
+
+You do NOT need to build for this slice:
+
+- Full world map
+- All abilities
+- All stats
+- All Acts (II–IV)
+
+You ONLY need:
+
+| System | Status |
+|---|---|
+| Node selection screen (simple, even text-based) | ❌ Not built |
+| Node → Combat hook (start/finish) | ✅ Exists in zone_1.gd |
+| Narrative display between nodes | ✅ DialogueController exists |
+| Post-combat reflection / Memoir screen | ✅ memoir.tscn exists |
+| State machine tying all steps together | ❌ Not built |
+
+---
+
+### GameFlowManager — Implementation Approach
+
+Create one scene: `GameFlowManager.tscn`
+
+It owns the entire loop as a simple state machine:
+
+```
+STATE: NODE_SELECT   → show node map, player picks next encounter
+STATE: NARRATIVE     → play dialogue lines, await completion
+STATE: COMBAT        → hand off to CombatManager, await battle_won / battle_lost
+STATE: POST_COMBAT   → kill screen → memoir → brief idle beat
+STATE: END           → end screen, return to menu
+```
+
+Each node is pure data:
+
+```gdscript
+# NodeData (Dictionary or Resource)
+{
+	"type":     "combat" | "narrative" | "both",
+	"enemies":  [],        # PackedScene paths, combat nodes only
+	"dialogue": [],        # String lines, narrative nodes only
+	"epitaph":  "",        # shown on kill screen
+}
+```
+
+No overengineering. The node map is just an array of these dicts walked in sequence for the vertical slice — the visual selection layer comes later.
+
+---
+
+### Why This Changes Everything
+
+Right now the design is answering: *"What is the full experience of the game?"*
+
+That question cannot be answered until you can answer: *"What does 5 minutes feel like?"*
+
+The vertical slice gives:
+- **Flow clarity** — is the loop rhythm right?
+- **UX validation** — does combat pacing work end-to-end?
+- **Pacing feedback** — are narrative beats landing?
+- **Real, shippable progress**
+
+Once the slice is playable, every other design question becomes answerable through play rather than speculation.
+
+---
+
+## 🎯 Combat UX Roadmap
+
+The project is structurally strong. The issue is not lack of systems — it is **cognitive load and pacing of information**. The design is currently dense, deterministic, and constantly demanding attention. That creates friction in flow rather than tension.
+
+---
+
+### 1. Reduce Decision Friction Per Turn
+
+Each turn currently asks the player to process simultaneously:
+
+| What | Load |
+|---|---|
+| Primary stance + Secondary modifier | High |
+| Queue prediction (what's coming next) | High |
+| Crest availability | Medium |
+| Enemy intent (Wit-gated) | Medium |
+| Morale thresholds | Medium |
+| Ability availability + cooldowns | High |
+| Target selection | Medium |
+
+This is excessive for a single decision window. Fix: introduce **decision layering**.
+
+**Default path (fast play):**
+- Z → basic action auto-targets last selected enemy
+- No re-evaluation required — player stays in flow
+
+**Deliberate path (slow play):**
+- Player manually engages abilities, targeting, Authority
+
+This gives the player two speeds: *low cognition* (execution state) and *high cognition* (strategic intervention). Without this, every turn feels equally heavy.
+
+---
+
+### 2. Visual Hierarchy (Critical)
+
+The UI contains all necessary information, but nothing clearly communicates *"this is what matters right now."*
+
+**Current problems:**
+- Stance system is central but visually equal to everything else
+- Enemy intent competes with Morale visually
+- Crest is important but passive in presentation
+
+**Fixes:**
+
+**A. Stance Dominance**
+- Primary stance should dominate the entire UI frame — not just a pill
+- Subtle screen tint or ambient color shift based on current Primary
+- Secondary stance appears only as a modifier tag, not a co-equal display
+
+**B. Threat Focus**
+- The most dangerous enemy this turn should be auto-highlighted
+- Priority based on: incoming damage > Morale threshold proximity
+- Removes scanning effort; player's eye lands on the right card
+
+**C. Crest Urgency**
+- At 3+ Crest: Authority button pulses subtly
+- At 5 Crest: strong visual pressure — player is wasting potential
+- Crest should feel like a resource under pressure, not a passive counter
+
+---
+
+### 3. Onboarding: Gate Understanding, Not Mechanics
+
+The player currently perceives all systems at once even if encounters are structured to introduce them gradually.
+
+**Systems introduced in a short window:**
+- Stance system
+- Queue system
+- Morale system
+- Authority
+- Dual-stance modifiers
+
+**Fixes:**
+
+| Window | What the player sees |
+|---|---|
+| Fights 1–2 | Secondary stance effect text hidden. Only Primary effect shown. |
+| Fight 3 | "Secondary modifies Primary" introduced with a forced combination example. |
+| First Morale break | Scripted and slowed. 0.5s pause before control phase. The player must feel the gravity of it. |
+| First Authority use | Forced in a losing situation. Player must feel: *"I needed this."* |
+
+The goal is that when a system fully unlocks in the player's understanding, they have already used it — they just didn't know the full depth yet.
+
+---
+
+### 4. Flow Break: Insert Decompression Cycles
+
+The game is heavy, violent, mechanically demanding, and emotionally oppressive. Without decompression cycles, the result is **fatigue, not tension**.
+
+**Fixes:**
+- After every fight: 2–3 seconds of no input, no UI pressure — just idle character animation + ambient audio
+- Memoir screen: slow transitions, no immediate input required, player sets the pace
+- Exploration: slightly slower movement than expected; forces pacing down between encounters
+
+---
+
+### 5. Input Ergonomics
+
+Current mapping is logically correct but not ergonomic. The player's attention is spread across the keyboard.
+
+**Current:**
+- Actions: Z / X / C / V / B
+- Targets: Q / W / E
+- Authority: A + 1 / 2 / 3
+
+**Target layout:**
+- Left hand = all actions (Z / X / C)
+- Right hand = confirmation / targeting
+- Target cycling: **Tab** cycles enemies instead of Q / W / E
+- Authority: Hold A + directional key instead of a submenu
+
+This reduces hand movement and creates a rhythmic input loop.
+
+> Implementation note: reducing to 3 ability buttons (X / C / V) from 4 aligns with the left-hand cluster and removes the reach to B.
+
+---
+
+### 6. Feedback Timing
+
+Systems resolve correctly but flow depends on *timing feel*. Fixed waits (0.6s, 0.4s) create monotony. Timing should be adaptive.
+
+| Event type | Target resolution time |
+|---|---|
+| Basic action | ~0.25s |
+| Ability | ~0.35s |
+| Enemy attack | ~0.3s per attacker |
+| Morale threshold crossed | ~0.5s + tooltip beat |
+| Morale break sequence | 0.6–0.8s entry pause |
+| Kill screen trigger | Brief hit-stop freeze (~0.1s) before transition |
+| Authority force | Slightly slower — it should feel decisive |
+
+Big events slow down; routine actions resolve fast. This creates **rhythm** instead of monotony.
+
+---
+
+### 7. Core Flow Loop (Design Target)
+
+The current design is built around: *"the player must always think."*
+
+Good flow requires: *"the player alternates between thinking and executing."*
+
+There is currently no execution phase — only constant evaluation.
+
+**Target loop:**
+
+```
+1. READ   → enemy intent, current stance (fast — 1–2 seconds)
+2. DECIDE → light (Z + Enter) or heavy (ability, Authority, target swap)
+3. EXECUTE → input resolves quickly and clearly
+4. OBSERVE → result is unambiguous (numbers, color, feedback)
+5. RESET  → brief idle beat before next turn
+```
+
+If step 1 or 2 is overloaded, flow breaks. All UX work in this roadmap reduces load on those two steps.
+
+---
+
+### Priority Order for Implementation
+
+| Priority | Change | Effort |
+|---|---|---|
+| 1 | Auto-target last enemy on Z (fast path) | Low |
+| 2 | Crest pulse at 3+ / pressure flash at 5 | Low |
+| 3 | Auto-highlight most dangerous enemy card | Medium |
+| 4 | Adaptive action resolution timing | Medium |
+| 5 | Tab target cycling (replace Q/W/E) | Medium |
+| 6 | Scripted first Morale break + Authority force | Medium |
+| 7 | Hide Secondary effect text in early fights | Low |
+| 8 | Post-fight decompression beat (idle + audio) | Low |
+| 9 | Primary stance ambient tint/aura on UI | High |
+
+---
+
 ## 🏗️ Technical Implementation (Godot 4.6)
 
 ### Project Structure
@@ -525,143 +847,461 @@ res://
 ├── Characters/      ← character-specific scenes
 ├── Dialogue/        ← JSON dialogue files
 ├── Resources/       ← .gd resource scripts + .tres data files
-│   └── Enemies/     ← enemy .tres files (e.g. Knight1.tres)
+│   └── Enemies/     ← enemy .tres files + per-enemy resources
 ├── Scenes/          ← .tscn scene files
 └── Scripts/         ← .gd scripts
 ```
 
-### Resource Scripts (completed)
-| File | Type | Purpose |
-|---|---|---|
-| `EnemyData.gd` | Resource | Enemy identity, HP, tier, kill epitaph |
-| `morale_profile.gd` | Resource | Morale values and threshold behaviors |
-| `intent_entry.gd` | Resource | Single action + weight + morale threshold |
-| `intent_set.gd` | Resource | Weighted action pool with morale-modified roll |
-| `enemy_action.gd` | Resource | Action stats, icons, damage preview text |
-| `loot_table.gd` | Resource | XP value and drop configuration |
+---
 
-### Scene Scripts (in progress)
-| File | Attached To | Status |
+### Resource Scripts
+All resource scripts live in `Resources/` alongside their `.tres` files.
+
+| File | Class | Purpose |
 |---|---|---|
-| `enemy_controller.gd` | `enemy.tscn` | ✅ Complete — clean, no errors |
-| `stance_pill.gd` | `stance_pill.tscn` | ✅ Complete |
-| `combat_panel.gd` | `combat_panel.tscn` | 🔄 In progress |
-| `stance_queue.gd` | StanceQueue node | 🔄 In progress |
-| `action_button.gd` | Action button scenes | 🔄 In progress |
-| `enemy_card.gd` | `enemy_card.tscn` | ⏳ Not started |
-| `combat_manager.gd` | `combat_manager.tscn` | ⏳ Stubbed |
+| `EnemyDefinition.gd` | `EnemyDefinition` | All enemy data in one resource: name, hp, morale, regen, actions, passives, dialogue, kill_epitaph |
+| `enemy_action.gd` | `EnemyAction` | Action stats: action_name, damage_value, morale_damage, icons, preview text, base_weight, morale_threshold |
+| `EnemyPassive.gd` | `EnemyPassive` | Passive effect: trigger_stance, effect type, value, description |
+| `loot_table.gd` | `LootTable` | XP value and drop configuration (future) |
+
+**Per-enemy files in `Resources/Enemies/` and `Scenes/Enemies/`:**
+
+Each enemy is two files — a scene and a definition:
+
+| Scene | Definition | Enemy |
+|---|---|---|
+| `Scenes/Enemies/GateWarden.tscn` | `Resources/Enemies/def_gate_warden.tres` | Gate Warden — 25 HP, 30 Morale, grunt |
+| `Scenes/Enemies/BarracksCohort.tscn` | `Resources/Enemies/def_barracks_cohort.tres` | Barracks Cohort — 38 HP, 45 Morale, grunt |
+| `Scenes/Enemies/RoyalEnforcer.tscn` | `Resources/Enemies/def_royal_enforcer.tres` | Royal Enforcer — 55 HP, 70 Morale, elite |
+| `Scenes/Enemies/GateCaptain.tscn` | `Resources/Enemies/def_gate_captain.tres` | Gate Captain — 85 HP, 90 Morale, boss |
+
+Each scene is a Node2D with `EnemyController` script and `@export var definition: EnemyDefinition` wired to its `.tres`. The `EnemyDefinition` embeds all actions and passives as sub-resources — no separate files needed.
+
+To add a new enemy: create a `.tscn` in `Scenes/Enemies/`, create a `def_*.tres` in `Resources/Enemies/`, add the `.tscn` path to a FIGHTS entry in `zone_1.gd`.
+
+---
+
+### Script Status
+| File | Class | Scene | Status |
+|---|---|---|---|
+| `Scripts/combat_manager.gd` | `CombatManager` | `combat_manager.tscn` | ✅ Complete — DIALOGUE phase added |
+| `Scripts/combat_panel.gd` | `CombatPanel` | `combat_panel.tscn` | ✅ Complete |
+| `Scripts/stance_panel.gd` | `StancePanel` | `stance_panel.tscn` | ✅ Complete — stance display + blocking dialogue system |
+| `Scripts/action_panel.gd` | `ActionPanel` | `action_panel.tscn` | ✅ Complete — 5-button action panel with focus cursor |
+| `Scripts/enemy_controller.gd` | `EnemyController` | `Scenes/Enemies/*.tscn` | ✅ Complete |
+| `Scripts/enemy_card.gd` | `EnemyCard` | `enemy_card.tscn` | ✅ Complete |
+| `Scripts/stance_queue.gd` | `StanceQueue` | (node in stance_panel.tscn) | ✅ Complete |
+| `Scripts/stance_pill.gd` | `StancePill` | `stance_pill.tscn` | ✅ Complete — glass style removed |
+| `Scripts/action_button.gd` | `ActionButton` | (inline in combat_panel.tscn) | ✅ Complete |
+| `Scripts/player_state.gd` | `PlayerState` | (child node, no scene) | ✅ Complete |
+| `Scripts/ability_system.gd` | `AbilitySystem` | (child node, no scene) | ✅ Complete |
+| `Scripts/enemy_turn_system.gd` | `EnemyTurnSystem` | (child node, no scene) | ✅ Complete |
+| `Scripts/morale_break_system.gd` | `MoraleBreakSystem` | (child node, no scene) | ✅ Complete |
+| `Scripts/DialogueController.gd` | — | `DialogueController.tscn` | ✅ Used for intro JSON dialogue sequence only |
+| `Scripts/game_state.gd` | `GameState` | (autoload singleton) | ⚠️ No disk persistence — stats reset on quit |
+| `Scripts/zone_1.gd` | — | `zone_1.tscn` | ✅ Complete — 5 fights, full narrative→combat→kill screen→memoir flow |
+| `Scripts/memoir.gd` | `Memoir` | `memoir.tscn` | ✅ Complete |
+| `Scripts/title_screen.gd` | — | `title_screen.tscn` | ✅ Complete |
+| `Scripts/intro.gd` | — | `intro.tscn` | ✅ Complete |
+| `Scripts/game_over_screen.gd` | `GameOverScreen` | `game_over_screen.tscn` | ✅ Complete |
+| `Scripts/victory_screen.gd` | `VictoryScreen` | `victory_screen.tscn` | ✅ Complete |
+
+---
+
+### System Summaries
+
+#### `EnemyController` — Enemy runtime state
+Attached to `enemy.tscn`. One instance per enemy in battle. Owns all runtime state for a single enemy: current HP, current morale, current intent, and morale state flags.
+
+**What it handles:**
+- HP damage via `take_damage(amount)` — emits `hp_changed`, calls `die()` at 0
+- Morale damage via `take_morale_damage(amount)` — applies `morale_damage_multiplier` (set by Fracture ability), checks thresholds
+- Threshold detection at 75 / 50 / 25 / 0% morale — each fires exactly once per battle
+- Intent selection via `select_intent()` — delegates to `IntentSet.roll()`
+- Break moveset via `get_break_actions()` — returns unique `EnemyAction` list from intent pool
+- Death via `die()` — emits `died`, calls `queue_free()`
+
+**State flags:** `is_hesitating`, `intent_exposed`, `is_erratic`, `is_broken`, `morale_damage_multiplier`
+
+**Signals emitted:** `hp_changed`, `morale_changed`, `intent_selected`, `threshold_crossed(int)`, `morale_broken`, `died`
+
+---
+
+#### `PlayerState` — Player HP and buff state
+Child node created by `CombatManager._init_systems()`. Single source of truth for the player's combat state. No scene attachment — pure logic node.
+
+**What it handles:**
+- HP tracking with `take_damage()` and `heal()`
+- All turn-buff booleans: `bracing`, `brace_morale_punish`, `brace_retaliates`, `ambassador_defense`
+- Duration-based state: `iron_crown_turns`, `royal_aegis_active`, `royal_aegis_stored`
+- Damage reduction pipeline in `apply_incoming(raw, attacker)`:
+  1. Royal Aegis check — if active, stores damage and returns 0
+  2. Applies brace, ambassador defense, and iron crown reductions in sequence
+  3. Fires side effects: morale punish on attacker, retaliation damage
+- `clear_turn_buffs()` — called after every enemy-turn sequence
+- `clear_all_buffs()` — called on battle reset
+
+**Signals emitted:** `hp_changed(current, maximum)`, `player_died`, `aegis_fired(stored)`
+
+---
+
+#### `AbilitySystem` — All player ability execution
+Child node created by `CombatManager._init_systems()`. Contains every ability's effect logic. Dependencies injected: `player_state`, `combat_panel`.
+
+**What it handles:**
+
+Basic actions (dispatched from `execute_basic(primary, secondary, target)`):
+- **Brace** (Sovereign primary): Sets `player_state.bracing = true`. Secondary modifies: Ambassador adds morale punish on hit; Executioner adds retaliation.
+- **Unsettle** (Ambassador primary): Deals `UNSETTLE_MORALE_DMG` (15) morale damage. Secondary modifies: Sovereign raises ambassador_defense; Executioner deals bonus HP damage if a threshold is crossed.
+- **Strike** (Executioner primary): Deals `STRIKE_BASE_DMG` (20) + any stored Royal Aegis bonus + First Blood crit (1.5×). Secondary modifies: Sovereign heals 40% of damage dealt; Ambassador also deals morale damage.
+
+Active abilities (dispatched from `execute_ability(id, target)`):
+| Ability ID | Name | Stance | Cooldown | Effect |
+|---|---|---|---|---|
+| `edict_of_delay` | Edict of Delay | Sovereign | 2 turns | Suppresses next auto-cycle — primary stance holds for 1 extra turn |
+| `royal_aegis` | Royal Aegis | Sovereign | 2 turns | Negates the next hit entirely; stores damage as Strike bonus (capped at 150%) |
+| `gaslight` | Gaslight | Ambassador | 2 turns | Swaps secondary and queued stances immediately |
+| `silver_tongue` | Silver Tongue | Ambassador | 2 turns | Deals 15% of enemy's max morale as morale damage |
+| `the_shortcut` | The Shortcut | Executioner | 2 turns | Instantly cycles the queue; grants a free basic action on the new primary |
+| `clean_cut` | Clean Cut | Executioner | 3 turns | Next kill grants 1 Crest |
+
+**Mismatch rules** (off-stance ability use):
+- Adjacent stance: ability usable at 50% reduced effectiveness
+- Opposite stance (`sovereign` ↔ `executioner`): ability locked — turn is not wasted, input re-opens
+
+Duration tracking via `tick_turn()` — called after each enemy-turn sequence. Kill hook via `on_enemy_killed()` — triggers Clean Cut payout.
+
+**Signals emitted:** `crest_gained(amount)`
+
+---
+
+#### `EnemyTurnSystem` — Enemy turn execution loop
+Child node created by `CombatManager._init_systems()`. Runs all enemy turns in sequence. Dependencies injected via `init(player_state, combat_panel)`.
+
+**What it handles:**
+- Iterates `active_enemies`, skipping null / broken / invalid entries
+- Hesitate check: if `is_hesitating`, clears flag and skips that enemy's action
+- Erratic miss: 30% chance to miss entirely if `is_erratic`
+- Damage pipeline: calls `player_state.apply_incoming(raw, attacker)`, then `player_state.take_damage(dealt)` if not blocked
+- Royal Aegis tracking: connects to `player_state.aegis_fired` signal, sets tooltip and blocks the damage-taken call
+- Player death detection: returns `true` if HP hits 0 (checked by CombatManager)
+- Calls `player_state.clear_turn_buffs()` at end of all enemy turns
+
+**Returns:** `bool` — `true` if player died, `false` otherwise.
+
+---
+
+#### `MoraleBreakSystem` — Break control sequence
+Child node created by `CombatManager._init_systems()`. Handles the morale-break control phase when one or more enemies hit 0 morale. Dependency injected: `combat_panel`.
+
+**What it handles:**
+- `handle_pending(pending, active_enemies)` — drains the pending array in a while loop. New entries appended during execution (chain breaks) are automatically processed because the array is shared by reference.
+- `_do_sequence(broken, active_enemies)`:
+  1. Calls `broken.get_break_actions()` to get the enemy's moveset
+  2. Calls `combat_panel.enter_morale_break(actions)` — repopulates action buttons with enemy moves
+  3. Awaits `combat_panel.break_confirmed` signal — player chooses an action and target
+  4. Calls `combat_panel.exit_morale_break()` and executes the chosen action
+  5. Waits 0.3s, then calls `broken.die()` (the psychological break is fatal)
+- `_execute(action, target_idx, source, active_enemies)` — applies the chosen action's damage and morale effects to the target
+
+**Supports chain breaks:** if executing a break action deals morale damage that breaks another enemy, the new entry lands in the same pending array and gets processed in the same while loop.
+
+---
+
+#### `CombatPanel` — UI layer and player input
+Attached to `combat_panel.tscn`. The entire bottom panel UI. Handles all keyboard input, visual state, and player-facing signals.
+
+**What it handles:**
+- Keyboard input: Z/X/C (action select), Q/W/E (target), A (authority), 1/2/3 (stance force), Enter (confirm)
+- Action selection and tooltip display, including dual-stance combo identity text
+- Enemy targeting with visual feedback (card highlight)
+- Authority submenu: fade in/out animation, requires 3 Crest
+- Crest segment display with pop-in animation
+- Cycle timer display with pulse animation
+- Stance queue display — delegates to `StanceQueue`
+- Break mode: repopulates buttons with enemy moves, awaits `break_confirmed`
+- `_refresh_stance_display()` — updates all button labels based on current primary stance
+- `get_active_ability(slot)` — returns ability dict `{id, name, desc}` for current primary stance
+- HP bar tween animation
+- `gain_crest(amount)` — adds Crest and refreshes display
+
+**Signals emitted:** `action_confirmed(action_id, target_index)`, `authority_used(stance)`, `break_confirmed(action, target_index)`
+
+**Assets (Inspector):** `panel_bg` (1280×274 px), `princess_portrait` (64×64 px)
+
+---
+
+#### `StanceQueue` — Rotating stance state
+Node inside `combat_panel.tscn`. Manages the fixed 3-slot rotating queue `[sovereign, ambassador, executioner]`.
+
+**What it handles:**
+- `get_primary()` / `get_secondary()` — read current slots
+- `cycle()` — pops front, appends to back
+- `force_primary(stance)` — rotates until desired stance is at front (used by Authority)
+- `randomize_start()` — random offset on battle start
+- `_refresh_pills()` — pushes stance + role + icon to each `StancePill`
+
+**Assets (Inspector):** `sovereign_icon`, `ambassador_icon`, `executioner_icon` (all 32×32 px)
+
+---
+
+#### `StancePill` — Single stance display widget
+Scene `stance_pill.tscn`. Three instances inside `StanceQueue`. Displays one stance with role-based visual style.
+
+**Roles:** `primary` (gold border, full opacity, brightness flash on change), `secondary` (dimmed, 0.75 opacity), `queued` (near-invisible, 0.4 opacity). Style applied via `StyleBoxFlat` override at runtime.
+
+---
+
+#### `ActionButton` — Action/ability button widget
+`Button` subclass with `action_id`, `key_hint`, and `icon_texture` exports. Three instances in `ActionsBlock`. Has `name_label`, `cost_label` children.
+
+- `set_selected(bool)` — scale punch animation (0.90 → 1.0, TRANS_BACK)
+- `set_on_cooldown(turns)` — disables and shows cooldown text
+
+**Assets (Inspector):** `icon_texture` (32×32 px per button)
+
+---
+
+#### `EnemyCard` — Per-enemy UI card
+Scene `enemy_card.tscn`. Spawned dynamically by `CombatManager` per enemy. Shows HP bar, morale bar, intent, and targeting state.
+
+**What it handles:**
+- `setup(definition, index)` — initializes all labels and bar max values from an `EnemyDefinition`
+- `update_hp(current, maximum)` — tweened bar + red flash on damage
+- `update_morale(current, maximum)` — tweened bar + gold flash + color recodes by pct + calls `set_broken()` at 0
+- `update_intent(action, player_wit)` — shows full text at Wit ≥ 3, vague preview below
+- `set_targeted(bool)` — red border + scale punch inward
+- `set_broken()` — purple border, "Awaiting command", purple flash + elastic scale pop
+
+**Signal emitted:** `card_clicked(index)`
+
+---
+
+#### `StancePanel` — Stance display + combat dialogue host
+Scene `stance_panel.tscn`. Attached script `stance_panel.gd`. Houses the rotating stance pills, Authority button, and the dialogue widget used for blocking narrative moments.
+
+**What it handles:**
+- Exposes `stance_queue: StanceQueue` and `authority_btn: Button` for CombatManager/CombatPanel to reference
+- **Dialogue system:** `begin_dialogue(lines: Array) -> void` — awaitable, plays lines sequentially with typewriter effect. Each dict: `{ "text", "portrait" (optional Texture2D) }`
+- Portrait shown left of text; hidden when no portrait provided
+- Player presses **Enter or Space** to skip typewriter or advance to next line; auto-dismisses after 4 seconds
+- Emits `dialogue_finished` when all lines complete
+- `dismiss_dialogue()` — force-close (e.g. on battle end)
+- `_dialogue_panel` hidden by default; shown only during dialogue
+
+---
+
+#### `ActionPanel` — Standalone action/ability button panel
+Scene `action_panel.tscn`. Script `action_panel.gd`. Alternative layout to the inline ActionsBlock in CombatPanel — 5 HBoxContainers each with a cursor TextureRect + Button.
+
+**What it handles:**
+- Focus cursor: the TextureRect in each row shows only when its button has keyboard focus or mouse hover; hidden otherwise
+- `setup(equipped: Array)` — populates 4 ability buttons from equipped loadout
+- `refresh(states: Array)` — per-turn label/disabled updates
+- Emits `basic_pressed()` and `ability_pressed(slot: int)`
+
+---
+
+#### `CombatManager` — Turn orchestrator
+Attached to `combat_manager.tscn`. Thin orchestrator. Creates and wires all subsystems, spawns enemies and cards, runs the turn loop.
+
+**What it handles:**
+- `_init_systems()` — instantiates PlayerState, AbilitySystem, EnemyTurnSystem, MoraleBreakSystem as child nodes and injects all dependencies
+- `start_battle(enemy_scenes: Array)` — takes an array of `PackedScene`, instantiates one `EnemyController` per entry, spawns EnemyCard UI nodes, wires all per-enemy signals, randomizes starting stance, begins player turn
+- `_begin_player_turn()` — rolls enemy intents, enables player input
+- `_on_action_confirmed()` — dispatches to AbilitySystem, runs MoraleBreakSystem, runs EnemyTurnSystem, loops back to player turn. All async with await.
+- Morale threshold callbacks (`_on_threshold_crossed`) — tooltip updates, intent exposure at 50%
+- `_on_morale_broken` — queues enemy into `_pending_morale_breaks`
+- `_on_enemy_died` — nulls the slot, triggers `_on_battle_won` once all slots are null
+- **`show_combat_dialogue(lines: Array)`** — sets phase to `DIALOGUE`, disables player input, awaits `stance_panel.begin_dialogue()`, restores state
+- Win/lose screens — 0.5s delay then shows VictoryScreen / GameOverScreen
+
+**Turn phases:** `PLAYER`, `ENEMY`, `MORALE_BREAK`, `RESOLVING`, `DIALOGUE`
+
+**Inspector exports:** `zone_bg: Texture2D`, `stance_panel: StancePanel` (wire to StancePanel node)
+
+**Systems are pluggable** — swap any class instantiated in `_init_systems()` without touching the rest of the manager.
+
+---
+
+#### `GameOverScreen` / `VictoryScreen`
+CanvasLayer overlays at layer 10. Hidden by default. `show_defeat()` / `show_victory(epitaph)` make them visible. Restart button calls `get_tree().reload_current_scene()`.
+
+---
+
+### Signal Architecture
+```
+PlayerState       → hp_changed(current, maximum)      → CombatPanel.update_hp()
+PlayerState       → aegis_fired(stored)               → EnemyTurnSystem._on_aegis_fired()
+AbilitySystem     → crest_gained(amount)              → CombatPanel.gain_crest()
+
+EnemyController   → hp_changed(current, maximum)      → EnemyCard.update_hp()
+EnemyController   → morale_changed(current, maximum)  → EnemyCard.update_morale()
+EnemyController   → intent_selected(action)           → EnemyCard.update_intent()
+EnemyController   → threshold_crossed(pct)            → CombatManager._on_threshold_crossed()
+EnemyController   → morale_broken                     → CombatManager._on_morale_broken()
+EnemyController   → died                              → CombatManager._on_enemy_died()
+EnemyController   → died                              → AbilitySystem.on_enemy_killed()
+
+EnemyCard         → card_clicked(index)               → CombatPanel.target_enemy()
+
+CombatPanel       → action_confirmed(id, target)      → CombatManager._on_action_confirmed()
+CombatPanel       → authority_used(stance)            → CombatManager._on_authority_used()
+CombatPanel       → break_confirmed(action, target)   → MoraleBreakSystem (awaited)
+```
+
+---
+
+### Turn Loop
+```
+start_battle(enemy_list)
+  → _init_systems() (first call only)
+  → spawn EnemyController nodes + EnemyCard UI
+  → wire signals
+  → randomize_start() + _refresh_stance_display()
+  → [optional] show_combat_dialogue(battle_start lines)
+  → _begin_player_turn()
+
+_begin_player_turn()
+  → for each enemy: select_intent()
+  → set phase = PLAYER, enable input
+
+_on_action_confirmed(action_id, target_index)
+  → dispatch to AbilitySystem.execute_basic/execute_ability
+  → if pending morale breaks: await MoraleBreakSystem.handle_pending()
+  → if battle_over: return
+  → await 0.6s
+  → await EnemyTurnSystem.run() → returns bool (player died)
+  → AbilitySystem.tick_turn()
+  → if player died: await _on_battle_lost(); return
+  → if pending morale breaks: await MoraleBreakSystem.handle_pending()
+  → if battle_over: return
+  → await 0.4s
+  → _begin_player_turn()
+
+show_combat_dialogue(lines)          ← can be called at any phase boundary
+  → save prev_phase
+  → phase = DIALOGUE, disable input
+  → await stance_panel.begin_dialogue(lines)
+  → restore phase, re-enable input if PLAYER
+```
+
+---
 
 ### Combat Panel Scene Tree
 ```
 CombatPanel (CanvasLayer) — combat_panel.gd
-└── PanelContainer
-    └── VBoxContainer
-        ├── RowTop (HBoxContainer)
-        │   ├── PrincessBlock (VBoxContainer)
-        │   │   ├── HPBar (TextureProgressBar)
-        │   │   └── CrestSegments (HBoxContainer)
-        │   ├── StanceBlock (VBoxContainer)
-        │   │   ├── StanceQueue (HBoxContainer) — stance_queue.gd
-        │   │   │   ├── PillPrimary (StancePill scene)
-        │   │   │   ├── PillSecondary (StancePill scene)
-        │   │   │   └── PillQueued (StancePill scene)
-        │   │   ├── AuthorityBtn (Button)
-        │   │   └── CycleTimer (HBoxContainer)
-        │   └── ActionsBlock (VBoxContainer)
-        │       ├── ActionBasic (Button) — action_button.gd
-        │       ├── ActionAbility1 (Button) — action_button.gd
-        │       └── ActionAbility2 (Button) — action_button.gd
-        └── RowBottom (HBoxContainer)
-            ├── EnemiesBlock (HBoxContainer) ← enemy cards spawn here
-            ├── AbilitiesBlock (VBoxContainer) ← 6 ability slots
-            └── TooltipBar (Label)
+├── PanelBg (TextureRect)          ← @export panel_bg texture slot
+└── PanelContainer (VBoxContainer)
+    ├── RowTop (HBoxContainer)
+    │   ├── PrincessBlock (VBoxContainer)
+    │   │   ├── Portrait (TextureRect)  ← @export princess_portrait texture slot
+    │   │   ├── HPBar (ProgressBar)
+    │   │   └── CrestSegments (HBoxContainer)  ← 5 ColorRect segments
+    │   ├── StanceBlock (VBoxContainer)
+    │   │   ├── StanceQueue (HBoxContainer) — stance_queue.gd
+    │   │   │   ├── PillPrimary (StancePill scene)
+    │   │   │   ├── PillSecondary (StancePill scene)
+    │   │   │   └── PillQueued (StancePill scene)
+    │   │   ├── AuthorityBtn (Button)
+    │   │   ├── AuthoritySubmenu (VBoxContainer)
+    │   │   └── CycleTimer (HBoxContainer)  ← 2 dot ColorRects + label
+    │   └── ActionsBlock (VBoxContainer)
+    │       ├── ActionBasic (Button) — action_button.gd  [Z]
+    │       ├── ActionAbility1 (Button) — action_button.gd  [X]
+    │       └── ActionAbility2 (Button) — action_button.gd  [C]
+    └── RowBottom (HBoxContainer)
+        ├── EnemiesBlock (HBoxContainer)    ← EnemyCard nodes spawned here
+        ├── AbilitiesBlock (VBoxContainer)  ← reserved for ability sidebar
+        └── TooltipBar (Label)
 ```
 
-### Stance Pill Scene Tree
-```
-StancePill (PanelContainer) — stance_pill.gd
-└── VBox (VBoxContainer)
-    ├── Icon (TextureRect)
-    └── NameLabel (Label)
-```
+---
 
-**Roles:** `primary` (gold border, full opacity), `secondary` (dimmed border, 0.75 opacity), `queued` (near invisible, 0.4 opacity). Style applied via `StyleBoxFlat` override at runtime.
-
-### Actual Project File Structure
+### Project File Structure (current)
 ```
 res://
 ├── Assets/
 │   ├── princess_sprite-Sheet.png
 │   ├── princess.png
-│   ├── Guard_knight.png
+│   ├── Guard_knight.png               ← shared placeholder sprite (all enemies)
 │   ├── panelbg.png
 │   ├── frame.png
-│   └── motion-control/
-│       ├── MotionControl-Bold.otf      ← primary game font
-│       └── MotionControl-BoldItalic.otf
-├── Characters/                         ← empty, reserved
+│   ├── zone1.png                      ← Zone 1 background
+│   ├── titlecard.png
+│   ├── ActionPanel_bg.png
+│   ├── Action_button.png
+│   ├── StancePanel_bg.png
+│   ├── PlayerPanel_bg.png
+│   ├── PlayerHealthBarFull.png
+│   ├── PlayerHealthBarEmpty.png
+│   ├── crest_icon.png
+│   ├── Sovereign_icon.png
+│   ├── Ambassador_icon.png
+│   ├── Executioner_icon.png
+│   ├── Fonts/
+│   │   └── digitalt-font/
+│   │       └── Digitalt-04no.ttf      ← UI font (replaces Motion Control)
+│   └── sounds/
+│       ├── button_click.mp3
+│       ├── button_hover.mp3
+│       ├── TheJourney.mp3
+│       ├── Incessant_hunt.mp3
+│       └── memoir.mp3
 ├── Dialogue/
 │   └── intro.json
 ├── Resources/
-│   ├── EnemyData.gd
-│   ├── morale_profile.gd
-│   ├── intent_entry.gd
-│   ├── intent_set.gd
-│   ├── enemy_action.gd
-│   ├── loot_table.gd
+│   ├── EnemyDefinition.gd             ← all enemy data in one class
+│   ├── enemy_action.gd                ← action + weight + threshold
+│   ├── EnemyPassive.gd                ← passive effect
+│   ├── loot_table.gd                  ← future XP/drop system
 │   └── Enemies/
-│       └── Knight1.tres
+│       ├── def_gate_warden.tres
+│       ├── def_barracks_cohort.tres
+│       ├── def_royal_enforcer.tres
+│       └── def_gate_captain.tres
 ├── Scenes/
+│   ├── title_screen.tscn              ← entry point
+│   ├── intro.tscn
+│   ├── zone_1.tscn                    ← 5 fights, full zone flow
 │   ├── combat_manager.tscn
 │   ├── combat_panel.tscn
-│   ├── enemy.tscn
-│   ├── intro.tscn
-│   ├── main.tscn
-│   ├── princess.tscn
-│   ├── tutorial_1.tscn
-│   ├── DialogueController.tscn
-│   └── DialoguePanel.tscn
+│   ├── stance_panel.tscn              ← stance pills + dialogue widget
+│   ├── action_panel.tscn              ← 5-button action panel
+│   ├── enemy_card.tscn
+│   ├── stance_pill.tscn
+│   ├── game_over_screen.tscn
+│   ├── victory_screen.tscn
+│   ├── memoir.tscn
+│   ├── DialoguePanel.tscn             ← dialogue text widget (used by stance_panel)
+│   ├── DialogueController.tscn        ← intro JSON dialogue controller
+│   └── Enemies/
+│       ├── GateWarden.tscn
+│       ├── BarracksCohort.tscn
+│       ├── RoyalEnforcer.tscn
+│       └── GateCaptain.tscn
 └── Scripts/
-    ├── enemy_controller.gd             ✅ complete
-    ├── stance_pill.gd                  ✅ complete
-    ├── combat_panel.gd                 🔄 in progress
-    ├── stance_queue.gd                 🔄 in progress
-    ├── action_button.gd                🔄 in progress
-    ├── combat_manager.gd               ⏳ stubbed
-    ├── intro.gd
-    ├── main.gd
-    ├── princess.gd
-    ├── tutorial_1.gd
-    └── DialogueController.gd
-```
-
-### Signal Architecture
-```
-EnemyController → morale_changed(current, maximum)  → EnemyCard.update_morale()
-EnemyController → intent_selected(action)           → EnemyCard.update_intent()
-EnemyController → died                              → CombatManager._on_enemy_died()
-EnemyCard       → card_clicked(index)               → CombatPanel.target_enemy()
-CombatPanel     → action_confirmed(action, target)  → CombatManager._on_action_confirmed()
-CombatPanel     → authority_used(stance)            → CombatManager._on_authority_used()
-```
-
-### Turn Loop (CombatManager)
-```
-start_battle(enemy_list)
-  → spawn enemy nodes + UI cards
-  → wire all signals
-  → _begin_player_turn()
-
-_begin_player_turn()
-  → roll enemy intents
-  → set phase = PLAYER
-
-_on_action_confirmed(action, target)
-  → _execute_player_action()
-  → await 0.6s
-  → _run_enemy_turns()
-  → await 0.4s
-  → _begin_player_turn()
+    ├── combat_manager.gd              ✅ orchestrator (DIALOGUE phase)
+    ├── combat_panel.gd                ✅ UI + input
+    ├── stance_panel.gd                ✅ stance display + blocking dialogue
+    ├── action_panel.gd                ✅ 5-button action panel
+    ├── enemy_controller.gd            ✅ enemy runtime state
+    ├── enemy_card.gd                  ✅ per-enemy UI card
+    ├── stance_queue.gd                ✅ rotating stance queue
+    ├── stance_pill.gd                 ✅ single stance widget
+    ├── action_button.gd               ✅ action/ability button
+    ├── player_state.gd                ✅ HP + buff state
+    ├── ability_system.gd              ✅ all ability logic
+    ├── enemy_turn_system.gd           ✅ enemy turn loop
+    ├── morale_break_system.gd         ✅ break control flow
+    ├── DialogueController.gd          ✅ intro JSON dialogue only
+    ├── game_state.gd                  ⚠️ autoload singleton (no disk persistence)
+    ├── zone_1.gd                      ✅ full zone orchestration
+    ├── memoir.gd                      ✅ post-fight stat/journal screen
+    ├── title_screen.gd                ✅
+    ├── intro.gd                       ✅
+    ├── game_over_screen.gd            ✅ defeat overlay
+    └── victory_screen.gd              ✅ kill screen overlay
 ```
 
 ---

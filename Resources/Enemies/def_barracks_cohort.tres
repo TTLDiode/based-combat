@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cmahtycbgb6bq"]
+
+[ext_resource type="Script" uid="uid://do8hpoyltxp47" path="res://Resources/EnemyDefinition.gd" id="1_edef"]
+[ext_resource type="Script" uid="uid://dgyign0sjs0aw" path="res://Resources/EnemyPassive.gd" id="2_epas"]
+[ext_resource type="Script" uid="uid://dlo6x5uvmqe56" path="res://Resources/enemy_action.gd" id="3_act"]
+
+[sub_resource type="Resource" id="Action_coordinated"]
+script = ExtResource("3_act")
+action_name = "Coordinated Strike"
+damage_value = 14.0
+damage_preview_text = "Positioning for a coordinated assault…"
+morale_threshold = 0.5
+
+[sub_resource type="Resource" id="Action_strike"]
+script = ExtResource("3_act")
+action_name = "Strike"
+damage_value = 9.0
+damage_preview_text = "Moving to strike…"
+base_weight = 2.0
+
+[sub_resource type="Resource" id="Passive_flanking"]
+script = ExtResource("2_epas")
+trigger_stance = "ambassador"
+effect = "player_extra_damage"
+value = 10.0
+description = "Flanking Discipline — trained to exploit hesitation and isolation tactics."
+
+[resource]
+script = ExtResource("1_edef")
+enemy_name = "Barracks Cohort"
+max_hp = 38.0
+max_morale = 45.0
+actions = [SubResource("Action_coordinated"), SubResource("Action_strike")]
+dialogue_lines = {
+"battle_start": "Hold your ground.",
+"threshold_25": "This wasn't in the briefing.",
+"threshold_50": "Where's the backup?",
+"threshold_75": "She's still coming—"
+}
+passives = [SubResource("Passive_flanking")]

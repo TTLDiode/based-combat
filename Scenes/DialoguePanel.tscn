@@ -1,21 +1,18 @@
 [gd_scene format=3 uid="uid://dv8unkdyp82sf"]
 
-[ext_resource type="Texture2D" uid="uid://csp5ktvfuoren" path="res://Assets/panelbg.png" id="1_1fa2h"]
-[ext_resource type="AudioStream" uid="uid://dlrwgbq32it5s" path="res://Assets/universfield-computer-mouse-click-352734.mp3" id="2_tji5i"]
+[ext_resource type="FontFile" uid="uid://mdfnp3ul83sf" path="res://Assets/Fonts/digitalt-font/Digitalt-04no.ttf" id="1_dyq5h"]
+[ext_resource type="AudioStream" uid="uid://dlrwgbq32it5s" path="res://Assets/sounds/universfield-computer-mouse-click-352734.mp3" id="2_tji5i"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_geirw"]
-texture = ExtResource("1_1fa2h")
-modulate_color = Color(0.83, 0.83, 0.83, 1)
-
-[sub_resource type="SystemFont" id="SystemFont_duh1u"]
-font_names = PackedStringArray("Motion Control")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymvm0"]
+bg_color = Color(0.12, 0.12, 0.12, 1)
 
 [node name="Panel" type="Panel" unique_id=493586069]
 offset_left = 620.0
 offset_top = 218.0
-offset_right = 1120.0
+offset_right = 1370.0
 offset_bottom = 388.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_geirw")
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ymvm0")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="." unique_id=906736498]
@@ -29,13 +26,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-theme_override_fonts/font = SubResource("SystemFont_duh1u")
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("1_dyq5h")
+theme_override_font_sizes/font_size = 50
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Label" unique_id=304481813]
 stream = ExtResource("2_tji5i")

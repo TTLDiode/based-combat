@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b80ma2ey26kg5"]
+
+[ext_resource type="Script" uid="uid://mb08jcxjv4v8" path="res://Scripts/player_panel.gd" id="0_scrpt"]
+[ext_resource type="Texture2D" uid="uid://bxlm6qk4igxx" path="res://Assets/princess_portrait.png" id="1_llg7i"]
+[ext_resource type="Texture2D" uid="uid://ci3iyfnviduqd" path="res://Assets/PlayerPanel_bg.png" id="1_ogevp"]
+[ext_resource type="FontFile" uid="uid://5pg31ceo0800" path="res://Assets/Fonts/super-cursed-font/SuperCursed-E40Vz.ttf" id="2_ogevp"]
+[ext_resource type="Texture2D" uid="uid://crfncm8syg3xi" path="res://Assets/PlayerHealthBarEmpty.png" id="4_21k48"]
+[ext_resource type="Texture2D" uid="uid://c8ct4qmeo4g8a" path="res://Assets/PlayerHealthBarFull.png" id="5_5m06x"]
+[ext_resource type="Texture2D" uid="uid://cowj7qvx3737k" path="res://Assets/crest_icon.png" id="6_5m06x"]
+[ext_resource type="FontFile" uid="uid://mdfnp3ul83sf" path="res://Assets/Fonts/digitalt-font/Digitalt-04no.ttf" id="6_l3aad"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ubbsq"]
+texture = ExtResource("1_ogevp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ubbsq"]
+font = ExtResource("2_ogevp")
+font_size = 30
+
+[node name="PlayerPanel" type="Control" unique_id=155269184]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("0_scrpt")
+
+[node name="Panel" type="Panel" parent="." unique_id=1922473270]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 402.0
+offset_bottom = 401.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ubbsq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=136121068]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 125.0
+offset_right = 360.0
+offset_bottom = 276.0
+theme_override_constants/separation = 40
+
+[node name="PrincessStats" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=903615060]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="PrincesPortrait" type="TextureRect" parent="Panel/VBoxContainer/PrincessStats" unique_id=147351572]
+layout_mode = 2
+texture = ExtResource("1_llg7i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/PrincessStats" unique_id=1555907163]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Panel/VBoxContainer/PrincessStats/VBoxContainer" unique_id=925563871]
+layout_mode = 2
+text = "The Princess"
+label_settings = SubResource("LabelSettings_ubbsq")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Panel/VBoxContainer/PrincessStats/VBoxContainer" unique_id=174351059]
+layout_mode = 2
+value = 100.0
+texture_over = ExtResource("4_21k48")
+texture_progress = ExtResource("5_5m06x")
+
+[node name="HealthValue" type="Label" parent="Panel/VBoxContainer/PrincessStats/VBoxContainer" unique_id=1627177625]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_l3aad")
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrestContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=328997286]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/CrestContainer" unique_id=1288092028]
+layout_mode = 2
+texture = ExtResource("6_5m06x")

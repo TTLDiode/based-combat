@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ra8enh58qql7"]
+
+[ext_resource type="Script" uid="uid://87ujdjrdwt1m" path="res://Scripts/Zone1/node_1_3.gd" id="1_pndpn"]
+[ext_resource type="Texture2D" uid="uid://cprvjhfjx2sw4" path="res://Assets/zone1bg.png" id="2_kbu0q"]
+[ext_resource type="PackedScene" uid="uid://ca3urjq758uxi" path="res://Scenes/princess.tscn" id="3_2hwmp"]
+[ext_resource type="PackedScene" uid="uid://ey6ap0syqr4x" path="res://Scenes/battle_menu.tscn" id="4_hkoic"]
+[ext_resource type="PackedScene" path="res://Scenes/EnemyGroup.tscn" id="5_rghop"]
+[ext_resource type="PackedScene" uid="uid://bn1j54i0mxrfa" path="res://Scenes/Enemies/GateWarden.tscn" id="6_8k8fw"]
+[ext_resource type="AudioStream" uid="uid://hq6ypla1ls1e" path="res://Assets/sounds/Incessant_hunt.mp3" id="7_gl2k1"]
+[ext_resource type="PackedScene" uid="uid://b1pm20e55c6j" path="res://Scenes/Enemies/BarracksCohort.tscn" id="8_bc13"]
+
+[node name="13" type="Node2D" unique_id=498848558]
+script = ExtResource("1_pndpn")
+node_id = "1-3"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1070788273]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_kbu0q")
+metadata/_edit_lock_ = true
+
+[node name="Princess" parent="." unique_id=673526267 instance=ExtResource("3_2hwmp")]
+position = Vector2(447, 581)
+
+[node name="BattleMenu" parent="." unique_id=165864300 instance=ExtResource("4_hkoic")]
+offset = Vector2(0, 30)
+transform = Transform2D(1, 0, 0, 1, 0, 30)
+
+[node name="EnemyGroup" parent="." unique_id=1588796980 instance=ExtResource("5_rghop")]
+
+[node name="GateWarden" parent="EnemyGroup" unique_id=1730470829 instance=ExtResource("6_8k8fw")]
+position = Vector2(1330, 595)
+scale = Vector2(2, 2)
+
+[node name="BarracksCohort" parent="EnemyGroup" unique_id=1300000008 instance=ExtResource("8_bc13")]
+position = Vector2(1567, 656)
+scale = Vector2(2, 2)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=987825809]
+stream = ExtResource("7_gl2k1")
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1300000005]
+position = Vector2(960, 540)
+
+[node name="CardLayer" type="Control" parent="." unique_id=1300000009]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2

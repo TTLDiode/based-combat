@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cqua1mpxm34vs"]
+
+[ext_resource type="Script" uid="uid://do8hpoyltxp47" path="res://Resources/EnemyDefinition.gd" id="1_edef"]
+[ext_resource type="Script" uid="uid://dgyign0sjs0aw" path="res://Resources/EnemyPassive.gd" id="2_epas"]
+[ext_resource type="Script" uid="uid://dlo6x5uvmqe56" path="res://Resources/enemy_action.gd" id="3_act"]
+
+[sub_resource type="Resource" id="Action_strike"]
+script = ExtResource("3_act")
+action_name = "Strike"
+damage_value = 8.0
+damage_preview_text = "Preparing to strike…"
+
+[sub_resource type="Resource" id="Passive_iron_training"]
+script = ExtResource("2_epas")
+trigger_stance = "executioner"
+effect = "player_extra_damage"
+value = 8.0
+description = "Iron Training — trained to punish reckless aggression."
+
+[sub_resource type="Resource" id="Passive_stand_firm"]
+script = ExtResource("2_epas")
+trigger_stance = "sovereign"
+effect = "enemy_morale_regen"
+value = 12.0
+description = "Stand Firm — hesitation gives him a moment to collect himself."
+
+[resource]
+script = ExtResource("1_edef")
+enemy_name = "Gate Warden"
+max_hp = 25.0
+max_morale = 30.0
+actions = [SubResource("Action_strike")]
+dialogue_lines = {
+"battle_start": "Back inside. Now.",
+"threshold_25": "Please stop.",
+"threshold_50": "...I don't want to do this.",
+"threshold_75": "Don't make this worse."
+}
+passives = [SubResource("Passive_iron_training"), SubResource("Passive_stand_firm")]

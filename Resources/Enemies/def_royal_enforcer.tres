@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://bpkh502y3nybx"]
+
+[ext_resource type="Script" uid="uid://do8hpoyltxp47" path="res://Resources/EnemyDefinition.gd" id="1_edef"]
+[ext_resource type="Script" uid="uid://dgyign0sjs0aw" path="res://Resources/EnemyPassive.gd" id="2_epas"]
+[ext_resource type="Script" uid="uid://dlo6x5uvmqe56" path="res://Resources/enemy_action.gd" id="3_act"]
+
+[sub_resource type="Resource" id="Action_heavy"]
+script = ExtResource("3_act")
+action_name = "Heavy Strike"
+damage_value = 18.0
+damage_preview_text = "Winding up a heavy blow…"
+morale_threshold = 0.5
+
+[sub_resource type="Resource" id="Action_command"]
+script = ExtResource("3_act")
+action_name = "Authoritative Command"
+damage_value = 12.0
+damage_preview_text = "Advancing with authority…"
+base_weight = 2.0
+
+[sub_resource type="Resource" id="Passive_unshakeable"]
+script = ExtResource("2_epas")
+trigger_stance = "ambassador"
+effect = "enemy_morale_regen"
+value = 25.0
+description = "Unshakeable — trained to absorb psychological pressure without flinching."
+
+[sub_resource type="Resource" id="Passive_counterforce"]
+script = ExtResource("2_epas")
+trigger_stance = "executioner"
+effect = "player_extra_damage"
+value = 14.0
+description = "Counterforce — matches aggression without hesitation."
+
+[resource]
+script = ExtResource("1_edef")
+enemy_name = "Royal Enforcer"
+tier = "elite"
+max_hp = 55.0
+max_morale = 70.0
+morale_regen_per_turn = 2.0
+actions = [SubResource("Action_heavy"), SubResource("Action_command")]
+dialogue_lines = {
+"battle_start": "You are in violation of royal decree.",
+"threshold_25": "...Unacceptable.",
+"threshold_50": "You should have listened.",
+"threshold_75": "Stand down. Final warning."
+}
+passives = [SubResource("Passive_unshakeable"), SubResource("Passive_counterforce")]

@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cy0bu1vdh0fes"]
+
+[ext_resource type="Texture2D" uid="uid://bsa1wvilsdvtg" path="res://Assets/StancePanel_bg.png" id="1_1i0pu"]
+[ext_resource type="Script" uid="uid://bm5jr3j568aa4" path="res://Scripts/stance_queue.gd" id="1_diayr"]
+[ext_resource type="PackedScene" uid="uid://dnkbjq5is5od8" path="res://Scenes/stance_pill.tscn" id="1_m83rn"]
+[ext_resource type="Texture2D" uid="uid://draaaho8nt53v" path="res://Assets/Sovereign_icon.png" id="2_54tsi"]
+[ext_resource type="Texture2D" uid="uid://b6lm5mqur6fn2" path="res://Assets/Ambassador_icon.png" id="3_1i0pu"]
+[ext_resource type="Texture2D" uid="uid://ce8vvmrfgtots" path="res://Assets/Executioner_icon.png" id="4_1fmdv"]
+[ext_resource type="PackedScene" uid="uid://dv8unkdyp82sf" path="res://Scenes/DialoguePanel.tscn" id="7_1fmdv"]
+[ext_resource type="Texture2D" uid="uid://bxny45kua1q21" path="res://Assets/Action_button.png" id="8_pswoo"]
+[ext_resource type="Script" uid="uid://b3adebnkgoe46" path="res://Scripts/stance_panel.gd" id="sp_script"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fmdv"]
+texture = ExtResource("1_1i0pu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wvtl1"]
+texture = ExtResource("8_pswoo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pswoo"]
+modulate_color = Color(0.27, 0.27, 0.27, 0.8509804)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pswoo"]
+
+[node name="StancePanel" type="Control" unique_id=1319544313]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_right = 125.0
+offset_bottom = 150.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("sp_script")
+
+[node name="SubPanel" type="Panel" parent="." unique_id=277587078]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_1fmdv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubPanel" unique_id=1570201925]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 0
+offset_left = 180.0
+offset_top = 75.0
+offset_right = 580.0
+offset_bottom = 328.0
+theme_override_constants/separation = 25
+
+[node name="StancesRow" type="HBoxContainer" parent="SubPanel/VBoxContainer" unique_id=93612048]
+custom_minimum_size = Vector2(32, 64)
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_diayr")
+sovereign_icon = ExtResource("2_54tsi")
+ambassador_icon = ExtResource("3_1i0pu")
+executioner_icon = ExtResource("4_1fmdv")
+
+[node name="PillPrimary" parent="SubPanel/VBoxContainer/StancesRow" unique_id=248796348 instance=ExtResource("1_m83rn")]
+layout_mode = 2
+
+[node name="PillSecondary" parent="SubPanel/VBoxContainer/StancesRow" unique_id=28391094 instance=ExtResource("1_m83rn")]
+layout_mode = 2
+
+[node name="PillQueued" parent="SubPanel/VBoxContainer/StancesRow" unique_id=935829171 instance=ExtResource("1_m83rn")]
+layout_mode = 2
+
+[node name="AuthorityBtn" type="Button" parent="SubPanel/VBoxContainer" unique_id=1491152020]
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_wvtl1")
+text = "Authority [A]"
+
+[node name="AuthoritySubmenu" type="VBoxContainer" parent="SubPanel/VBoxContainer" unique_id=882014501]
+visible = false
+layout_mode = 2
+
+[node name="SovereignBtn" type="Button" parent="SubPanel/VBoxContainer/AuthoritySubmenu" unique_id=321984712]
+layout_mode = 2
+text = "Sovereign [1]"
+
+[node name="AmbassadorBtn" type="Button" parent="SubPanel/VBoxContainer/AuthoritySubmenu" unique_id=789341026]
+layout_mode = 2
+text = "Ambassador [2]"
+
+[node name="ExecutionerBtn" type="Button" parent="SubPanel/VBoxContainer/AuthoritySubmenu" unique_id=654018893]
+layout_mode = 2
+text = "Executioner [3]"
+
+[node name="SpeechPanel" parent="SubPanel/VBoxContainer" unique_id=493586069 instance=ExtResource("7_1fmdv")]
+custom_minimum_size = Vector2(420, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pswoo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubPanel/VBoxContainer/SpeechPanel" unique_id=1540445107]
+custom_minimum_size = Vector2(420, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharPortrait" type="TextureRect" parent="SubPanel/VBoxContainer/SpeechPanel/HBoxContainer" unique_id=1072065079]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 3
+
+[node name="DialoguePanel" type="VBoxContainer" parent="SubPanel/VBoxContainer/SpeechPanel/HBoxContainer" unique_id=825011553]
+custom_minimum_size = Vector2(356, 64)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SpeakerLabel" type="Label" parent="SubPanel/VBoxContainer/SpeechPanel/HBoxContainer/DialoguePanel" unique_id=349872156]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.55, 0.95, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="DialogueBox" type="Label" parent="SubPanel/VBoxContainer/SpeechPanel/HBoxContainer/DialoguePanel" unique_id=1283042668]
+custom_minimum_size = Vector2(356, 44)
+layout_mode = 2
+size_flags_vertical = 3
+label_settings = SubResource("LabelSettings_pswoo")
+autowrap_mode = 3

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bn1j54i0mxrfa"]
+
+[ext_resource type="Script" uid="uid://c7jsdms0ctonu" path="res://Scripts/enemy_controller.gd" id="1_ctrl"]
+[ext_resource type="Resource" uid="uid://cqua1mpxm34vs" path="res://Resources/Enemies/def_gate_warden.tres" id="2_def"]
+[ext_resource type="Texture2D" uid="uid://hv2clk41vuhx" path="res://Assets/Guard_knight.png" id="3_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_warden"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="GateWarden" type="Node2D" unique_id=1730470829]
+script = ExtResource("1_ctrl")
+definition = ExtResource("2_def")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1443012970]
+position = Vector2(-37, -94)
+sprite_frames = SubResource("SpriteFrames_warden")
+frame_progress = 0.37526423
+
+[node name="IntentIconSprite" type="Sprite2D" parent="." unique_id=986867839]
+position = Vector2(0, -60)

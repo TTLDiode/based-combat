@@ -15,6 +15,7 @@ var dialogue := []
 var index := 0
 var is_active := false
 signal dialogue_ended
+signal typing_finished
 
 func _ready():
 	label = get_node(label_path)
@@ -23,6 +24,9 @@ func _ready():
 	
 func load_dialogue():
 	var file = FileAccess.open(json_path, FileAccess.READ)
+	if file == null:
+		push_error("Dialogue file not found: %s" % json_path)
+		return
 	var content = file.get_as_text()
 	var parsed = JSON.parse_string(content)
 	if parsed == null:
@@ -63,17 +67,19 @@ func start_typing(text: String):
 	is_typing = true
 	label.text = text
 	label.visible_characters = 0
-	
+	sfx.play()
+
 	for i in text.length():
 		if not is_typing:
 			label.visible_characters = text.length()
-			return
-		
+			break
+
 		label.visible_characters += 1
-		
+
 		if text[i] != " ":
 			sfx.play()
-		
+
 		await get_tree().create_timer(0.03).timeout
-	
+
 	is_typing = false
+	typing_finished.emit()

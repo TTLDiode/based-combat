@@ -11,12 +11,18 @@ config_version=5
 [application]
 
 config/name="BasedCombat"
-run/main_scene="uid://w3plkr83s021"
+run/main_scene="uid://btitlescr001"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://Scripts/game_state.gd"
+
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/frame_pacing/android/enable_frame_pacing=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
@@ -29,3 +35,5 @@ window/stretch/aspect="expand"
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/lossless_compression/force_png=true
+textures/light_projectors/filter=0

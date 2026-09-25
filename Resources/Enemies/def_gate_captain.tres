@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cjjehq7p8nirt"]
+
+[ext_resource type="Script" uid="uid://do8hpoyltxp47" path="res://Resources/EnemyDefinition.gd" id="1_edef"]
+[ext_resource type="Script" uid="uid://dgyign0sjs0aw" path="res://Resources/EnemyPassive.gd" id="2_epas"]
+[ext_resource type="Script" uid="uid://dlo6x5uvmqe56" path="res://Resources/enemy_action.gd" id="3_act"]
+
+[sub_resource type="Resource" id="Action_command_strike"]
+script = ExtResource("3_act")
+action_name = "Command Strike"
+damage_value = 22.0
+damage_preview_text = "Readying a decisive blow…"
+morale_threshold = 0.5
+
+[sub_resource type="Resource" id="Action_suppress"]
+script = ExtResource("3_act")
+action_name = "Suppress"
+damage_value = 15.0
+damage_preview_text = "Pressing forward with full weight…"
+
+[sub_resource type="Resource" id="Action_measured"]
+script = ExtResource("3_act")
+action_name = "Measured Advance"
+damage_value = 11.0
+damage_preview_text = "Advancing steadily. No openings."
+base_weight = 2.0
+
+[sub_resource type="Resource" id="Passive_iron_command"]
+script = ExtResource("2_epas")
+trigger_stance = "sovereign"
+effect = "enemy_morale_regen"
+value = 30.0
+description = "Iron Command — reads hesitation as weakness. Uses the moment to reassert."
+
+[sub_resource type="Resource" id="Passive_relentless"]
+script = ExtResource("2_epas")
+trigger_stance = "executioner"
+effect = "player_extra_damage"
+value = 18.0
+description = "Relentless Pressure — decades of training. He doesn't flinch at aggression."
+
+[resource]
+script = ExtResource("1_edef")
+enemy_name = "Gate Captain"
+tier = "boss"
+max_hp = 85.0
+max_morale = 90.0
+morale_regen_per_turn = 3.0
+actions = [SubResource("Action_command_strike"), SubResource("Action_suppress"), SubResource("Action_measured")]
+dialogue_lines = {
+"battle_start": "I know who you are, girl. Turn back.",
+"threshold_25": "...He won't thank you for this.",
+"threshold_50": "The Knight's road is not yours.",
+"threshold_75": "You fight well. It won't matter."
+}
+passives = [SubResource("Passive_iron_command"), SubResource("Passive_relentless")]
